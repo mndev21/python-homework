@@ -43,26 +43,24 @@ def main():
 	print(f"interval = {interval}")
 	print(f"sequence_length = {sequence_length}")
 
-	try:
-		while True:
-			num = random.randint(1, 100)
-			a.add_number(num)
+	while True:
+		num = random.randint(1, 100)
+		a.add_number(num)
 
-			while len(a.numbers) > sequence_length:
-				a.numbers.pop(0)
+		while len(a.numbers) > sequence_length:
+			a.numbers.pop(0)
 
-			now = time.localtime()
+		now = time.localtime()
 
-			print(f"added: {num} | total={len(a.numbers)} | even={a.even_count()} | odd={a.odd_count()} | highest={a.highest_number()} | increasing_pairs={a.increasing_pairs()}")
+		a.save_to_file()
 
-			if len(a.numbers) == sequence_length and now.tm_sec == 0:
-				print('Reached sequence_length and full minute (seconds == 00). Exiting.')
-				break
+		print(f"added: {num} | total={len(a.numbers)} | even={a.even_count()} | odd={a.odd_count()} | highest={a.highest_number()} | increasing_pairs={a.increasing_pairs()}")
 
-			time.sleep(interval)
-	except KeyboardInterrupt:
-		print('\nInterrupted by user')
+		if len(a.numbers) == sequence_length and now.tm_sec == 0:
+			print('Reached sequence_length and full minute (seconds == 00). Exiting.')
+			break
 
+		time.sleep(interval)
 
 if __name__ == "__main__":
 	main()

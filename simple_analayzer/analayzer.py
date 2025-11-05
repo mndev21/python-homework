@@ -14,5 +14,9 @@ class Analyzer:
     def highest_number(self):
         return max(self.numbers) if self.numbers else None
 
+    def save_to_file(self):
+        with open("data.txt", "w") as f:
+            f.write(str(self.numbers))
+
     def increasing_pairs(self):
         return sum(1 for i in range(1, len(self.numbers)) if self.numbers[i] > self.numbers[i - 1])
