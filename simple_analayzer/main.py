@@ -54,7 +54,7 @@ def main():
 
 		a.save_to_file()
 
-		print(f"added: {num} | total={len(a.numbers)} | even={a.even_count()} | odd={a.odd_count()} | highest={a.highest_number()} | increasing_pairs={a.increasing_pairs()}")
+		print(f"added: {num} | total={len(a.numbers)} | even={a.even_count()} | odd={a.odd_count()} | highest={a.highest_number()} | increasing_pairs={a.increasing_pairs()} | average={a.average()} | range_diff={a.range_diff()}")
 
 		if len(a.numbers) == sequence_length and now.tm_sec == 0:
 			print('Reached sequence_length and full minute (seconds == 00). Exiting.')
