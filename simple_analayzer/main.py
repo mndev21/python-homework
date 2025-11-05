@@ -58,6 +58,7 @@ def main():
 
 		if len(a.numbers) == sequence_length and now.tm_sec == 0:
 			print('Reached sequence_length and full minute (seconds == 00). Exiting.')
+			print("Small chnage!!!")
 			break
 
 		time.sleep(interval)
